@@ -12,11 +12,20 @@ Descomprime el ZIP y abre **mods/coffee-office/index.html** en un navegador con 
 
 ## Conecta tus agentes
 
+**[▶ Cómo instalarlo en macOS · Video de 37 segundos](https://github.com/eriktaveras/herdr-coffee-office/releases/download/v1.0.0/instalar-coffee-office.mp4)**
+
 Necesitas [Herdr de escritorio](https://herdr.dev/), sus comandos `herdr-app` y `hc`, Node.js 20 o posterior y un navegador. Probado en macOS con herdr-app 0.1.21 y hc 0.1.23. Otros sistemas siguen sin verificar.
 
 1. Descarga **coffee-office.zip**, descomprímelo y revisa los archivos.
 2. Dentro de la carpeta extraída, ejecuta `node install.mjs`. Si ya hay una instalación, el proceso se detiene sin reemplazarla. Conserva tu diseño y tus atajos.
 3. Abre la paleta de comandos de Herdr y busca **Coffee Office**. Elige **Oficina**, **Cocina** o **Demo**. La escena se abre en tu navegador.
+
+**Ejemplo del paso 2 en macOS** para el ZIP descomprimido en Descargas. Para el paso 3, abre la paleta con **⌘⇧P**.
+
+```sh
+cd ~/Downloads/coffee-office
+node install.mjs
+```
 
 Si prefieres instalarlo a mano, copia la carpeta **mods/coffee-office** dentro de `~/.config/herdr-app/mods/`. Si usas `HERDR_APP_HOME`, emplea su carpeta de mods. Comprueba la instalación predeterminada con `herdr-app check "$HOME/.config/herdr-app/mods/coffee-office"`.
 

@@ -12,11 +12,20 @@ Unzip the release and open **mods/coffee-office/index.html** directly in a WebGL
 
 ## Install
 
+**[▶ Install on macOS · 37-second video in Spanish](https://github.com/eriktaveras/herdr-coffee-office/releases/download/v1.0.0/instalar-coffee-office.mp4)**
+
 Use the [Herdr desktop app](https://herdr.dev/), its `herdr-app` and `hc` commands, Node.js 20+ and a browser. The UI is in Spanish. Tested on macOS with herdr-app 0.1.21 and hc 0.1.23. Other operating systems are unverified.
 
 1. Download and extract **coffee-office.zip**. Review the files as you would any community mod.
 2. In the extracted folder, run `node install.mjs`. The installer checks the mod and stops if the destination exists. No npm install, layout changes or new shortcuts.
 3. In Herdr’s command palette search for **Coffee Office**. Choose **Oficina** for live agents, **Cocina** for the kitchen or **Demo** for a simulation. The scene opens in your default browser.
+
+**macOS example for step 2** with the ZIP extracted in Downloads. For step 3, open the palette with **⌘⇧P**.
+
+```sh
+cd ~/Downloads/coffee-office
+node install.mjs
+```
 
 For manual installation, copy only the **mods/coffee-office** folder into your Herdr mods directory, usually `~/.config/herdr-app/mods/`. Honor `HERDR_APP_HOME` if set. Validate it with `herdr-app check "$HOME/.config/herdr-app/mods/coffee-office"` for the default path.
 
