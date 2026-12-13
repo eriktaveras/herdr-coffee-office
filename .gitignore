@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+mods/*/gpui-kit.d.ts
+mods/*/jsconfig.json
+mods/*/herdr.d.ts
+blender/*.png
+blender/*.blend*
+blender/stage.cjs
+blender/studio.json
+blender/elenco/*.png
+blender/elenco/*.blend*
+*.zip

@@ -1,0 +1,123 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Coffee Office · Oficina virtual</title>
+<style>
+*{box-sizing:border-box}body{--bg:#0c131b;--plate:#161f2a;--line:#ffffff1c;--text:#f4f7ff;--faint:#a6b4c5;--accent:#68e4cf;--glow:#24404c;background:var(--bg);color:var(--text);margin:0;font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+body[data-t="1"]{--bg:#141420;--plate:#202036;--accent:#c7a7fc;--glow:#3c355d;--faint:#bbb7d3}
+body[data-t="2"]{--bg:#f1ede4;--plate:#fffcf7;--text:#2d2a24;--line:#392b1c24;--accent:#976032;--glow:#f9e3c8;--faint:#716252}
+button{color:inherit;font:inherit;border:none;background:none;cursor:pointer;padding:0}button:hover{filter:brightness(1.12);text-decoration:underline}button:focus-visible{outline:2px solid var(--accent)}h1,h2,p{margin:0}header,.flex,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:78px;padding:0 3vw;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px;font-size:20px;font-weight:700;letter-spacing:-.6px}.brand b{padding:9px 11px;background:var(--accent);color:var(--bg);border-radius:10px;font:900 18px monospace}small,.note,footer,nav{font-size:12px;color:var(--faint)}.mono{font:600 11px ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}nav{display:flex;gap:3px;border:1px solid var(--line);border-radius:12px;padding:4px;background:var(--plate)}nav button,.ctl{padding:9px 13px;border-radius:8px}nav .on,.ctl{background:var(--accent);color:var(--bg);font-weight:650}
+main{height:calc(100dvh - 78px);display:grid;grid-template-columns:1fr 330px}
+#room{position:relative;min-width:0;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 53%,var(--glow),transparent 70%),radial-gradient(var(--line) .8px,transparent .9px) 0 0/21px 21px}
+#room canvas{position:absolute;inset:0;display:block;touch-action:none;z-index:-1}
+.title{position:absolute;left:3vw;top:32px;pointer-events:none}h1{font-size:clamp(24px,2.6vw,42px);letter-spacing:-1.4px;margin:8px 0}.note{line-height:1.55}
+#tools{position:absolute;bottom:24px;left:3vw;right:3vw;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#tools button,#toggle{border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--plate);font-size:13px}
+aside{display:flex;flex-direction:column;border-left:1px solid var(--line);padding:28px 22px;gap:18px;overflow:auto}h2{font-size:19px;letter-spacing:-.55px}aside .mono{font-size:10px}
+#list{display:grid;gap:9px}.person{background:var(--plate);border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:38px 1fr 15px;align-items:center;gap:13px;padding:15px 13px;text-align:left;min-width:0}.person.active{border-color:var(--accent)} .person strong{font-size:15px;letter-spacing:-.2px}.person span{display:block;font-size:12px;color:var(--faint);margin-top:5px}.person em{font-style:normal;color:var(--faint);font-size:18px}
+.bot{width:37px;height:32px;border:5px solid var(--c);border-bottom-width:7px;border-radius:11px;background:#15202d;color:var(--c);display:flex;align-items:center;justify-content:center;gap:5px}.bot:after,.bot:before{content:'';width:4px;height:8px;background:currentColor;border-radius:4px}
+i{display:inline-block;height:8px;width:8px;border-radius:50%;background:var(--c);margin-right:5px}
+.tag{position:absolute;top:0;left:0;color:#fff;background:#101922ed;padding:6px 9px;border-radius:7px;box-shadow:0 4px 12px #0003;font-weight:600;font-size:11px;white-space:nowrap;will-change:transform}.tag.active{outline:2px solid var(--c)}.tag:after{content:"";position:absolute;top:100%;left:50%;border:5px solid transparent;border-top-color:#101922;transform:translateX(-50%)}
+.info{margin-top:auto;display:grid;gap:11px;padding-top:18px;border-top:1px solid var(--line)}#state{padding:7px 10px;font-size:12px;background:var(--plate);border:1px solid var(--line);border-radius:8px}#stamp{font-size:12px;color:var(--faint)}#detail{font-size:13px;line-height:1.55;color:var(--faint)}#fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+@media(max-width:920px){main{grid-template-columns:1fr 277px}aside{padding:20px 14px}.person{padding:12px}.note.hint{display:none}}
+@media(max-width:720px){header{height:65px;gap:5px}.brand{font-size:16px;gap:7px}.brand b{font-size:14px;padding:7px}nav{font-size:11px}nav button{padding:7px 8px}main{display:block;height:auto}#room{height:54dvh;min-height:380px}.title{top:17px;left:18px}aside{border-top:1px solid var(--line)}#list{grid-template-columns:1fr 1fr;gap:7px}.person{padding:12px 9px;gap:8px;grid-template-columns:34px 1fr}.person strong{font-size:13px}.person span{font-size:11px}.person em{display:none}.bot{width:32px;height:28px}.tag{font-size:9px;padding:5px 6px}#tools{bottom:12px;left:16px}#tools button{padding:7px 10px;font-size:12px}}
+.zoomed .title{padding:14px 18px;background:var(--bg);border:1px solid var(--line);border-radius:14px}.zoomed h1{font-size:22px}.zoomed .title .mono{display:none}.zoomed .title h1{margin:0 0 5px}.zoomed .hint{display:none}@media(max-width:720px){.zoomed .title{padding:9px 12px}.zoomed h1{font-size:16px}}
+.person{grid-template-columns:minmax(0,1fr) 34px;gap:0;padding:12px}
+.person .who{display:flex;align-items:center;text-align:left;gap:12px;min-width:0}
+.person .bot{flex-shrink:0}
+.go{font-size:19px;width:34px;height:34px;border-radius:10px;background:var(--line);color:var(--accent)}
+.others{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px}
+.others button{margin-top:8px;font-size:12px;color:var(--faint)}
+.person.urgent{border-color:#ffab43}
+#toggle:disabled,button:disabled{opacity:.52;cursor:default;text-decoration:none}
+#toggle:not(:disabled){color:var(--bg);background:var(--accent);font-weight:650}
+#notice:not(:empty){position:absolute;bottom:78px;left:50%;transform:translateX(-50%);padding:11px 14px;background:var(--text);color:var(--bg);font-weight:600;border-radius:10px;z-index:3}
+#source.live:before{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:#38c898;content:""}
+#stamp{font:12px ui-monospace,monospace}
+@media(max-width:720px){.person{padding:10px 7px;grid-template-columns:1fr 25px}.person .who{gap:6px}.go{width:25px;height:29px;font-size:16px}.person span{font-size:10px}.person .bot{width:27px;height:24px;border-width:4px}.tag{font-size:8px}aside{gap:12px}.info{padding-top:12px}}
+.tag:before{content:"";position:absolute;top:100%;left:50%;width:1px;height:var(--lift,0);background:var(--c);opacity:.6;pointer-events:none;z-index:-1}
+.tag[hidden]{display:none}
+
+.marca{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#10182a;border-bottom:3px solid var(--c);flex-shrink:0}
+.insignia{width:26px;height:26px;object-fit:contain;vertical-align:middle}
+.tag .insignia,.others .insignia{width:15px;height:15px;margin-right:6px}
+.tag i{width:6px;height:6px;vertical-align:middle}
+#ver{color:var(--accent);text-align:left;font-size:13px;font-weight:600;display:flex;justify-content:space-between;padding:0 4px}
+#galeria{width:min(875px,94vw);max-height:90dvh;padding:0;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:22px;box-shadow:0 26px 80px #0006}
+#galeria::backdrop{background:#060b13af;backdrop-filter:blur(8px)}
+#galeria section{padding:26px 30px}
+#galeria h2{font-size:30px;letter-spacing:-1px;margin:6px 0 21px}
+#galeria button{width:30px;height:30px;background:var(--plate);border-radius:50%;font-size:22px}
+#galeria p{line-height:1.55;font-size:13px;color:var(--faint);margin-top:18px}
+.muestras{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.muestras article{background:var(--plate);border-radius:16px;border:1px solid var(--line);padding:0 16px 18px;overflow:hidden}
+.muestras canvas{display:block;width:calc(100% + 32px);height:auto;margin:0 -16px 16px;background:radial-gradient(ellipse at 50% 88%,#080f17 0%,transparent 22%),radial-gradient(ellipse at center,color-mix(in srgb,var(--brand) 30%,#101927),#101927 78%)}
+.muestras h3{display:flex;gap:9px;align-items:center;font-size:19px;margin:0 0 10px}
+.muestras h3 img{background:#111929;width:30px;height:30px;padding:2px;border-radius:7px}
+.muestras small{font-weight:600;color:var(--accent)}
+#galeria article p{margin-top:6px}
+.sin3d canvas{display:none}
+@media(max-width:720px){.marca{width:27px;height:29px;border-radius:7px}.marca img{width:21px;height:21px}.tag .insignia{height:12px;width:12px;margin-right:3px}.muestras{grid-template-columns:1fr}#galeria section{padding:16px}.muestras canvas{max-height:183px;object-fit:contain}#galeria h2{font-size:23px}}
+
+[hidden]{display:none!important}
+main{grid-template-columns:minmax(0,1fr) 320px}
+aside{gap:15px;padding:23px 19px}
+#list{gap:7px}
+.person{padding:10px 11px}
+.person .who{gap:10px}
+.numero{color:var(--faint);font:11px ui-monospace,monospace}
+.ausente{font-size:12px;color:var(--faint);padding:7px}
+#pedidos{border:1px solid #fbb15777;background:#ec9c2012;border-radius:15px;padding:13px;max-height:198px;overflow:auto;flex-shrink:0}
+#pedidos h3{font-size:14px;margin:0 0 6px;color:#ffbd67}
+.peticion{padding:9px 0;display:flex;width:100%;align-items:center;gap:9px;text-align:left;border-top:1px solid var(--line);font-size:13px}
+.peticion small{display:block;margin-top:3px}
+.peticion time{font:11px ui-monospace,monospace;margin-left:auto;color:#ffbd67}
+.peticion b,.urgent .go{background:#ffbd67;color:#3d2305;border-radius:9px;padding:5px 8px;font-size:17px}
+.tag.urgent{background:#ffc366;color:#301d0a;box-shadow:0 0 0 3px #ffae334d,0 5px 14px #0005;animation:alerta 1.9s infinite}
+.tag.urgent:after{border-top-color:#ffc366}
+@keyframes alerta{50%{box-shadow:0 0 0 6px #ffae3322,0 5px 16px #0004}}
+@media(prefers-reduced-motion:reduce){.tag.urgent{animation:none}}
+[data-t="2"] #pedidos h3,[data-t="2"] time{color:#894215}
+#audio{font-size:12px;color:var(--faint);padding:6px 8px;background:var(--line);border-radius:8px}
+#audio[aria-pressed=true]{color:var(--accent)}
+.title{top:21px;left:2vw}
+.title h1{font-size:clamp(23px,2.1vw,32px);margin:4px 0}
+#tools{left:2vw;right:2vw;bottom:16px}
+#paginas{font-size:12px;color:var(--faint)}#paginas button{font-size:18px;padding:2px 10px}
+#notice:not(:empty){border:1px solid var(--line);width:max-content;max-width:88%;font-size:13px;bottom:60px}
+#fallback{object-fit:contain}
+@media(max-width:920px){main{grid-template-columns:minmax(0,1fr) 265px}aside{padding:15px 11px}.person{padding:9px}}
+@media(max-width:720px){main{display:block}aside{padding:16px}.person{padding:9px 6px}.person .who{gap:6px}.numero{font-size:9px}.title{left:16px}.tag{font-size:9px}.tag i{display:none}#tools{left:16px}}
+.numero-corto{display:none}
+@media(max-width:720px){.tag .numero-corto{display:inline}.tag .puesto,.tag .ayuda,.tag .insignia{display:none}.tag{padding:3px 5px;border-radius:5px;font-size:10px;border:1px solid var(--c)}.tag.urgent{border-color:#ffbd67}}
+/*INTERFAZ*/
+</style><body>
+<header>
+<div class="brand"><svg class="mark" viewBox="0 0 40 40" fill="currentColor" aria-hidden="true"><path d="M3 11 20 2l17 9-7 4-10-5-10 5z"/><path d="M3 15l14 7v16L3 30v-8l7 4v-1l-7-4z" opacity=".65"/><path d="M37 15v7l-8 4v8l-7 4V22z"/><path d="M13 17l7-4 7 4-7 4z"/></svg><span>Coffee <em>Office</em></span></div>
+<div class="tabs"><button id="inicio" class="here"><svg class="glyph g-plane" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8 12 3l9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg><span>Oficina</span></button><button id="ver"><svg class="glyph g-team" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 4a4 4 0 0 1 0 7 M18 14q4 1 4 6"/></svg><span>Personajes</span></button><button id="historial"><svg class="glyph g-feed" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span>Actividad</span></button></div>
+<div class="control"><strong id="source">Conectando</strong><button id="phone" title="Ver en el celular" aria-label="Ver en el celular"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></button><button id="opciones" aria-label="Preferencias" title="Preferencias"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg></button></div>
+</header>
+<main><section id="room"><img id="fallback" hidden alt="Estudio Coffee Office"><div class="title"><div class="mono" id="piso">Estudio 01</div><h1 id="heading">Vista general</h1><p class="note" id="hint">Conectando con Herdr…</p></div>
+<div class="scene-controls">
+ <div id="sky"><button data-sky="2" title="Día" aria-label="Día"><svg class="glyph g-sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M5 19l1.5-1.5 M17.5 6.5 19 5"/></svg></button><button data-sky="1" title="Atardecer" aria-label="Atardecer"><svg class="glyph g-dusk" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 16h20 M5 20h14 M6 16a6 6 0 0 1 12 0 M12 7V3 M3 8l2 2 M21 8l-2 2"/></svg></button><button data-sky="0" title="Noche" aria-label="Noche"><svg class="glyph g-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14a9.1 9.1 0 0 1-11-11A9.3 9.3 0 1 0 21 14Z M18 3v5 M15.5 5.5h5"/></svg></button><button data-sky="3" title="Según la hora local" aria-label="Según la hora local"><svg class="glyph g-auto" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 6v6l4 2"/></svg></button></div>
+ <div class="extras"><button id="labels" title="Cambiar etiquetas · L" aria-label="Cambiar etiquetas · L"><svg class="glyph g-tag" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12z M7.5 7.5h.01"/></svg></button><button id="wide" title="Ampliar oficina · F" aria-label="Ampliar oficina · F"><svg class="glyph g-max" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/></svg></button></div></div>
+ <button id="coffee" hidden><svg class="glyph g-cup" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h13v6q0 5-5 5H9q-5 0-5-5z M18 9a3 3 0 0 1 0 6 M7 3v2 M11 3v2 M15 3v2 M3 22h15"/></svg><span>Invitar a café</span></button><div id="seguimiento" hidden><button id="lastAgent" title="Agente anterior" aria-label="Agente anterior"><svg class="glyph g-back" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><button id="followAction"></button><button id="nextAgent" title="Agente siguiente" aria-label="Agente siguiente"><svg class="glyph g-next" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div><button id="alertJump" hidden></button>
+ <div id="notice" role="status"></div>
+<div id="tools">
+<div class="dock"><button id="reset" class="chosen"><svg class="glyph g-box" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v10l-9 5-9-5Z M3 7l9 5 9-5 M12 12v10"/></svg><span>General</span></button><button id="work"><svg class="glyph g-pc" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16q1 0 1 1v11H3V5q0-1 1-1Z M12 16v4 M7 20h10"/></svg><span>Escritorios</span></button><button id="break"><svg viewBox="0 0 24 24" class="glyph"><path d="M5 10V7q0-3 3-3h8q3 0 3 3v3 M3 10h2q2 0 2 2v2h10v-2q0-2 2-2h2v9H3z M6 19v2 M18 19v2"/></svg><span>Descanso</span></button><button id="kitchen"><svg class="glyph g-cup" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h13v6q0 5-5 5H9q-5 0-5-5z M18 9a3 3 0 0 1 0 6 M7 3v2 M11 3v2 M15 3v2 M3 22h15"/></svg><span>Cocina</span></button></div>
+<div class="dock zoom"><button id="minus" aria-label="Alejar">−</button><button id="homeZoom" title="Restaurar cámara" aria-label="Restaurar cámara"><svg class="glyph g-reset" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6 M4 10a8.5 8.5 0 1 1 1.5 8"/></svg></button><button id="plus" aria-label="Acercar">+</button></div>
+</div></section>
+<aside>
+<section id="pedidos" hidden><h3 id="cantidad" aria-live="polite"></h3><div id="cola"></div></section>
+<div class="flex cab"><h2>Equipo <span id="count">0</span></h2><button id="searchBtn" title="Buscar agente · /" aria-label="Buscar agente · /"><svg class="glyph g-find" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6"/></svg></button></div><div id="searchBar" hidden><svg class="glyph g-find" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6"/></svg><input id="query" type="search" placeholder="Equipo, agente o puesto" autocomplete="off" aria-label="Buscar agente"><button id="clear" aria-label="Cerrar búsqueda">×</button></div>
+<div class="filters"><button class="picked" data-mode="all">Todos</button><button data-mode="working">En curso</button><button data-mode="blocked">Ayuda</button></div>
+<div id="list"></div>
+<div class="flex" id="paginas" hidden><button id="prev" aria-label="Anterior">←</button><span id="planta"></span><button id="next" aria-label="Siguiente">→</button></div>
+<div class="info"><div class="flex"><strong id="mode">Herdr · Local</strong><button id="keys" title="Ver atajos · ?" aria-label="Ver atajos · ?"><svg class="glyph g-kbd" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M6 9h.1 M10 9h.1 M14 9h.1 M18 9h.1 M6 12h.1 M10 12h.1 M14 12h.1 M18 12h.1 M8 15h8"/></svg></button><span id="stamp"></span></div><p id="detail"></p></div></aside></main>
+<dialog id="shortcuts" class="panel"><section><div class="flex"><h2>Atajos de la oficina</h2><button class="x" aria-label="Cerrar">×</button></div>
+ <dl><div><dt>Seguir un puesto</dt><dd><kbd>1 – 6</kbd></dd></div><div><dt>Cambiar de agente</dt><dd><kbd>←  →</kbd></dd></div><div><dt>Buscar un agente</dt><dd><kbd>/</kbd></dd></div><div><dt>Siguiente solicitud</dt><dd><kbd>J</kbd></dd></div><div><dt>Cambiar etiquetas</dt><dd><kbd>L</kbd></dd></div><div><dt>Ampliar la oficina</dt><dd><kbd>F</kbd></dd></div><div><dt>Volver a la vista general</dt><dd><kbd>Esc</kbd></dd></div></dl></section></dialog><dialog id="settings" class="panel"><section><div class="flex"><h2>Preferencias</h2><button class="x" aria-label="Cerrar">×</button></div>
+<h3>Color de la interfaz</h3><nav aria-label="Temas"><button class="on">Noche</button><button>Mocha</button><button>Arena</button></nav>
+<h3>Iluminación del estudio</h3><select id="skySelect" aria-label="Iluminación"><option value="3">Según la hora local</option><option value="2">Día</option><option value="1">Atardecer</option><option value="0">Noche</option></select><h3>Avisos de ayuda</h3><button id="audio" aria-pressed="false">Sonido apagado</button>
+<h3>Indicios de actividad</h3><button id="pistas" aria-pressed="false">Indicios desactivados</button><p>Al activarlos, se lee la pantalla visible de agentes activos o en espera para estimar la tarea. Solo envía categorías a esta vista. Si no reconoce la acción, muestra el estado general.</p>
+</section></dialog>
+<dialog id="mobile" class="panel"><section><div class="flex"><h2>Vista en el celular</h2><button class="x" aria-label="Cerrar">×</button></div><p>Conecta el celular a la misma red privada de Tailscale. El enlace permite ver la oficina durante 30 minutos. Las terminales se controlan desde el equipo local.</p><img id="qr" hidden alt="Código QR temporal"><p id="pairtext" role="status"></p><button id="pair">Crear QR temporal</button></section></dialog>
+<dialog id="events" class="panel"><section><div class="flex"><h2>Actividad</h2><button class="x" aria-label="Cerrar">×</button></div><p>Últimos cambios desde que abriste esta vista.</p><div id="timeline"></div></section></dialog>
+<dialog id="galeria" aria-labelledby="gal-title"><section><div class="flex"><div class="mono">Coffee Office &nbsp; / &nbsp; Personajes</div><button aria-label="Cerrar">×</button></div><h2 id="gal-title">Conoce a los agentes</h2><div class="muestras"></div><div class="poses"><button>En vivo</button><button>Caminar</button><button>Saludar</button><button>Descansar</button></div><p>Arrastra para girar los modelos o elige un gesto.</p></section></dialog>
+<script>/*BUNDLE*/</script></body></html>

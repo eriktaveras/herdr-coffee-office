@@ -1,0 +1,11 @@
+{
+  "place": "none",
+  "title": "Coffee Office",
+  "overlay": { "kind": "dialog", "width": 450, "height": 362 },
+  "palette": [{
+    "title": "Coffee Office · Oficina 3D",
+    "command": "mod.open",
+    "args": { "name": "coffee-office" },
+    "words": "office virtual oficina cafe cocina agents agentes 3d coffee"
+  }]
+}
